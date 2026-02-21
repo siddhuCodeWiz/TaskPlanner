@@ -1,0 +1,17 @@
+{
+    "name": "taskflow-planner",
+    "version": "1.0.0",
+    "description": "A simple task planner application — standalone project for AWS deployment",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node --watch server.js"
+    },
+    "dependencies": {
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.0",
+        "express": "^4.21.0",
+        "uuid": "^10.0.0",
+        "winston": "^3.14.0"
+    }
+}

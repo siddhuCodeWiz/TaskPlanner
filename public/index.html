@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Planner</title>
+  <meta name="description" content="A simple task planner for managing your projects">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">✦</div>
+        <h1>TaskFlow</h1>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-item active" data-view="board">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Board
+        </a>
+        <a href="#" class="nav-item" data-view="list">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          List
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="health-badge" id="healthBadge">
+          <div class="health-dot"></div>
+          <span>System Healthy</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Header -->
+      <header class="header">
+        <div>
+          <h2>Project Tasks</h2>
+          <p class="subtitle">Manage and track your work</p>
+        </div>
+        <button class="btn-primary" onclick="openModal()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Task
+        </button>
+      </header>
+
+      <!-- Stats -->
+      <div class="stats-row" id="statsRow"></div>
+
+      <!-- Board View -->
+      <div class="board" id="boardView">
+        <div class="column">
+          <div class="column-header">
+            <div class="column-dot todo"></div>
+            <h3>To Do</h3>
+            <span class="column-count" id="todoCount">0</span>
+          </div>
+          <div class="card-list" id="todoList"></div>
+        </div>
+        <div class="column">
+          <div class="column-header">
+            <div class="column-dot in-progress"></div>
+            <h3>In Progress</h3>
+            <span class="column-count" id="inProgressCount">0</span>
+          </div>
+          <div class="card-list" id="inProgressList"></div>
+        </div>
+        <div class="column">
+          <div class="column-header">
+            <div class="column-dot completed"></div>
+            <h3>Completed</h3>
+            <span class="column-count" id="completedCount">0</span>
+          </div>
+          <div class="card-list" id="completedList"></div>
+        </div>
+      </div>
+
+      <!-- List View -->
+      <div class="list-view hidden" id="listView">
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="taskTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- New Task Modal -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Create New Task</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <form onsubmit="createTask(event)">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="taskTitle" placeholder="Enter task title" required>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="taskDesc" placeholder="Enter description" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Priority</label>
+          <select id="taskPriority">
+            <option value="high">🔴 High</option>
+            <option value="medium" selected>🟡 Medium</option>
+            <option value="low">🟢 Low</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Create Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
